@@ -1,8 +1,9 @@
 name: Daily YouTube Pipeline
 
 on:
-  schedule:
-    - cron: '0 9 * * *'   # Every day at 09:00 UTC
+  # Uncomment schedule once OPENAI_API_KEY and YOUTUBE_* secrets are set in repo Settings:
+  # schedule:
+  #   - cron: '0 9 * * *'
   workflow_dispatch:        # Allow manual trigger from GitHub UI
 
 jobs:
@@ -12,10 +13,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -47,7 +48,7 @@ jobs:
 
       - name: Upload logs as artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pipeline-logs-${{ github.run_number }}
           path: logs/
